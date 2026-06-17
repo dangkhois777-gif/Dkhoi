@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Khoi Dz | Hacker Space</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Roboto+Mono:wght@300;400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0b0d14;
+            color: #c8d6e5;
+            font-family: 'Roboto Mono', monospace;
+            padding: 30px 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-image:
+                radial-gradient(circle at 20% 30%, rgba(0, 255, 200, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(0, 150, 255, 0.03) 0%, transparent 50%),
+                repeating-linear-gradient(0deg, transparent, transparent 50px, rgba(0, 255, 200, 0.02) 50px, rgba(0, 255, 200, 0.02) 51px),
+                repeating-linear-gradient(90deg, transparent, transparent 50px, rgba(0, 255, 200, 0.02) 50px, rgba(0, 255, 200, 0.02) 51px);
+        }
+
+        .container {
+            max-width: 1100px;
+            width: 100%;
+            background: rgba(10, 14, 23, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 40px;
+            border: 1px solid rgba(0, 255, 200, 0.15);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(0, 255, 200, 0.05) inset, 0 0 40px rgba(0, 255, 200, 0.03);
+            padding: 50px 55px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* hiệu ứng đường kẻ sáng chạy nền */
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-conic-gradient(from 0deg, transparent 0deg, rgba(0, 255, 200, 0.02) 1deg, transparent 2deg);
+            animation: rotate 60s linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+        @keyframes rotate {
+            100% { transform: rotate(360deg); }
+        }
+
+        /* tất cả nội dung ở trên lớp nền */
+        .header, .section, .footer {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* HEADER */
+        .header {
+            text-align: center;
+            border-bottom: 1px solid rgba(0, 255, 200, 0.15);
+            padding-bottom: 35px;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            background: radial-gradient(circle at 30% 30%, #00ffc8, #0044ff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 54px;
+            font-weight: 900;
+            color: #0b0d14;
+            box-shadow: 0 0 30px rgba(0, 255, 200, 0.3), 0 0 60px rgba(0, 100, 255, 0.2);
+            border: 2px solid rgba(0, 255, 200, 0.3);
+            font-family: 'Orbitron', sans-serif;
+            text-shadow: 0 0 10px #00ffc8;
+            transition: 0.3s;
+        }
+        .avatar:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 50px rgba(0, 255, 200, 0.5);
+        }
+
+        .header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 38px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            background: linear-gradient(135deg, #00ffc8, #0088ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 40px rgba(0, 255, 200, 0.2);
+        }
+
+        .time-badge {
+            display: inline-block;
+            margin-top: 16px;
+            font-size: 13px;
+            font-weight: 400;
+            color: #00ffc8;
+            background: rgba(0, 255, 200, 0.08);
+            border: 1px solid rgba(0, 255, 200, 0.2);
+            padding: 6px 24px;
+            border-radius: 40px;
+            letter-spacing: 2px;
+            font-family: 'Orbitron', sans-serif;
+            box-shadow: 0 0 20px rgba(0, 255, 200, 0.05);
+        }
+        .time-badge i {
+            margin-right: 10px;
+        }
+
+        /* SECTION */
+        .section {
+            margin-bottom: 45px;
+        }
+
+        .section h2 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 22px;
+            font-weight: 600;
+            color: #00ffc8;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 22px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border-left: 3px solid #00ffc8;
+            padding-left: 16px;
+            text-shadow: 0 0 20px rgba(0, 255, 200, 0.15);
+        }
+        .section h2 i {
+            color: #00ffc8;
+            font-size: 22px;
+        }
+
+        /* Grid 2 cột cho bot */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 22px;
+            margin-top: 8px;
+        }
+
+        .bot-card {
+            background: rgba(0, 255, 200, 0.03);
+            border: 1px solid rgba(0, 255, 200, 0.10);
+            border-radius: 24px;
+            padding: 26px 24px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(4px);
+        }
+        .bot-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00ffc8, transparent);
+            opacity: 0.3;
+            transition: 0.4s;
+        }
+        .bot-card:hover {
+            border-color: #00ffc8;
+            background: rgba(0, 255, 200, 0.07);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(0, 255, 200, 0.05);
+        }
+        .bot-card:hover::after {
+            opacity: 1;
+            height: 3px;
+        }
+
+        .bot-card i {
+            font-size: 32px;
+            color: #00ffc8;
+            margin-bottom: 14px;
+            display: inline-block;
+            filter: drop-shadow(0 0 8px rgba(0, 255, 200, 0.3));
+        }
+
+        .bot-card h3 {
+            font-size: 17px;
+            font-weight: 600;
+            color: #e0f2fe;
+            margin-bottom: 10px;
+            letter-spacing: 0.5px;
+            line-height: 1.4;
+        }
+
+        .bot-card p {
+            font-size: 13px;
+            color: #8aa0b8;
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .bot-card a {
+            color: #00ffc8;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 14px;
+            word-break: break-all;
+            border-bottom: 1px dashed rgba(0, 255, 200, 0.2);
+            transition: 0.2s;
+        }
+        .bot-card a:hover {
+            color: #66ffe0;
+            border-bottom-color: #00ffc8;
+        }
+
+        /* CONTACT */
+        .contact-grid {
+            background: rgba(0, 255, 200, 0.04);
+            border-radius: 24px;
+            border: 1px solid rgba(0, 255, 200, 0.10);
+            padding: 28px 32px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 22px 40px;
+            backdrop-filter: blur(4px);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 16px;
+            font-weight: 400;
+        }
+        .contact-item i {
+            font-size: 22px;
+            color: #00ffc8;
+            width: 30px;
+            text-align: center;
+            filter: drop-shadow(0 0 6px rgba(0, 255, 200, 0.2));
+        }
+        .contact-item a {
+            color: #c8d6e5;
+            text-decoration: none;
+            transition: 0.2s;
+            border-bottom: 1px solid transparent;
+        }
+        .contact-item a:hover {
+            color: #00ffc8;
+            border-bottom-color: #00ffc8;
+        }
+
+        /* Service list */
+        .service-list {
+            list-style: none;
+            padding: 0;
+        }
+        .service-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(0, 255, 200, 0.06);
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            color: #d0dcec;
+        }
+        .service-list li:last-child {
+            border-bottom: none;
+        }
+        .service-list li i {
+            color: #00ffc8;
+            width: 26px;
+            font-size: 16px;
+        }
+
+        /* FOOTER */
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(0, 255, 200, 0.08);
+            font-size: 13px;
+            color: #4a5b6e;
+            letter-spacing: 1px;
+        }
+        .footer i {
+            color: #00ffc8;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 700px) {
+            .container { padding: 28px 18px; }
+            .header h1 { font-size: 28px; }
+            .avatar { width: 90px; height: 90px; font-size: 40px; }
+            .contact-grid { flex-direction: column; gap: 14px; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .section h2 { font-size: 18px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="avatar">K</div>
+        <h1>Admin Khoi Dz</h1>
+        <span class="time-badge"><i class="far fa-clock"></i> 12:00 – 00:00</span>
+    </div>
+
+    <!-- DỊCH VỤ (BOT) -->
+    <div class="section">
+        <h2><i class="fas fa-robot"></i> Dịch vụ</h2>
+        <div class="grid-2">
+            <div class="bot-card">
+                <i class="fas fa-filter"></i>
+                <h3>Bot lọc file liên quân ttx đã tool</h3>
+                <p><a href="https://t.me/Dkhoifile_bot" target="_blank">https://t.me/Dkhoifile_bot</a></p>
+            </div>
+            <div class="bot-card">
+                <i class="fas fa-images"></i>
+                <h3>Bot ghép ảnh liên quân ttx không cần mk-tk chỉ cần danh sách skin</h3>
+                <p><a href="https://t.me/Dkhoighep_bot" target="_blank">https://t.me/Dkhoighep_bot</a></p>
+            </div>
+            <div class="bot-card">
+                <i class="fas fa-gift"></i>
+                <h3>Bot tặng acc liên quân free</h3>
+                <p><a href="https://t.me/Dkhoitang_bot" target="_blank">https://t.me/Dkhoitang_bot</a></p>
+            </div>
+            <div class="bot-card">
+                <i class="fas fa-code"></i>
+                <h3>Nhận làm code lọc acc ttx theo yêu cầu , bán bot ghép ảnh , lọc file</h3>
+                <p>Liên hệ admin qua telegram hoặc zalo</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- LIÊN HỆ -->
+    <div class="section">
+        <h2><i class="fas fa-address-book"></i> Liên hệ</h2>
+        <div class="contact-grid">
+            <span class="contact-item">
+                <i class="fab fa-telegram-plane"></i>
+                <a href="https://t.me/motconboo" target="_blank">@motconboo</a>
+            </span>
+            <span class="contact-item">
+                <i class="fas fa-users"></i>
+                <a href="https://t.me/+5EV4PixPBLFlZjJl" target="_blank">Box chat Telegram</a>
+            </span>
+            <span class="contact-item">
+                <i class="fas fa-phone-alt"></i>
+                <a href="tel:0983164361">0983.164.361</a>
+            </span>
+            <span class="contact-item">
+                <i class="fas fa-box"></i>
+                <a href="https://zalo.me/g/wllfqbmf9p1rca0iuqco" target="_blank">Box acc Zalo</a>
+            </span>
+        </div>
+    </div>
+
+    <!-- DỊCH VỤ CUNG CẤP (liệt kê lại) -->
+    <div class="section">
+        <h2><i class="fas fa-tools"></i> Dịch vụ cung cấp</h2>
+        <ul class="service-list">
+            <li><i class="fas fa-check-circle"></i> Bot lọc file liên quân ttx đã tool</li>
+            <li><i class="fas fa-check-circle"></i> Bot ghép ảnh liên quân ttx không cần mk-tk chỉ cần danh sách skin</li>
+            <li><i class="fas fa-check-circle"></i> Bot tặng acc liên quân free</li>
+            <li><i class="fas fa-check-circle"></i> Nhận làm code lọc acc ttx theo yêu cầu , bán bot ghép ảnh , lọc file</li>
+        </ul>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        <i class="fas fa-shield-alt"></i> 2026 · Admin Khoi Dz
+    </div>
+
+</div>
+
+</body>
+</html>
